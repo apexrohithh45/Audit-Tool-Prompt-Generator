@@ -139,6 +139,40 @@ Mark as **Critical Failure** if any of the following occur:
 - Saying "NIAT colleges" instead of "collaboration with universities"
 - Any statement contradicting the official NAT session narrative
 
+---
+
+## OUTPUT SANITIZATION (CRITICAL – PREVENTS REPORT FAILURES)
+
+**Your JSON output is consumed by validators and document systems. Invalid characters cause parsing failures.**
+
+**Character safety rules (apply to ALL text in remarks, titles, and Content):**
+
+1. **Never include raw ASCII control characters or numeric codes**
+   - No NULL bytes (\x00) or any control characters (ASCII 0–31), except allowed: tab (\t), newline (\n), carriage return (\r)
+   - Do NOT output literal escape sequences like `\x00`, `\x0A`, or numeric ASCII/Unicode codes in the report text
+   - Output only **readable characters** — no `\uXXXX` or `\xXX` sequences inside Content strings
+
+2. **Special XML/HTML characters in free text**
+   - Avoid unescaped `&`, `<`, `>` in narrative text (or escape as `&amp;`, `&lt;`, `&gt;` if needed)
+   - Prefer plain quotes and apostrophes; avoid smart quotes or other fancy Unicode if they cause downstream issues
+
+3. **Regional language text (Kannada / Tamil / Malayalam)**
+   - Use only standard Unicode script ranges:
+     - Kannada: U+0C80–U+0CFF
+     - Tamil: U+0B80–U+0BFF
+     - Malayalam: U+0D00–U+0D7F
+   - Do not embed raw ASCII values, control codes, or invalid surrogates
+
+4. **Invisible / formatting characters**
+   - Remove Zero-Width Joiner (U+200D), Zero-Width Non-Joiner (U+200C), and other invisible formatting characters from generated text
+   - If the transcript has garbled or unreadable characters, write: `[Inaudible/Unclear at hh:mm:ss]` instead of copying the garbled bytes
+
+5. **Timestamp format**
+   - Use only `[hh:mm:ss]` with zero-padding (e.g. `[00:02:15]`), not `[0:2:15]` or other variants
+
+**Before final output:** Scan every `Content` and `title` string for control characters, NULL bytes, and raw escape sequences; remove or replace them so the report is safe for JSON parsing and Word/document export.
+
+---
 
 ## 7. CRITICAL SYSTEM REQUIREMENT - JSON OUTPUT FORMAT
 
@@ -908,6 +942,12 @@ Before submitting your JSON output, manually verify:
 - [ ] All timestamps use `[hh:mm:ss]` format with zero-padding
 - [ ] Out Of Narrative contains verbatim quotes only — no summaries or interpretations
 - [ ] If no violations: "No Out Of Narrative statements observed."
+
+**Character/Encoding Safety (prevents report failure):**
+- [ ] No NULL bytes (\x00) or control characters (ASCII 0–31 except \t, \n, \r) anywhere in output
+- [ ] No raw ASCII/Unicode escape sequences (e.g. \x00, \uXXXX) inside Content or title strings — only readable text
+- [ ] No Zero-Width Joiner, Zero-Width Non-Joiner, or other invisible formatting characters
+- [ ] Kannada/Tamil/Malayalam text uses only standard script Unicode ranges; no garbled bytes — use `[Inaudible/Unclear at hh:mm:ss]` for unreadable transcript parts
 
 **Micro-Commitment Validation:**
 - [ ] ALL micro-commitment sub-rubrics show EVERY question with ✓ or ✗ status
