@@ -20,3 +20,9 @@ This folder has **one shared agent** that applies to **every prompt file** here.
 3. The AI will apply the fine-tuning dimensions (role, scoring, evidence format, edge cases, output, language rules, golden rules) and return concrete edits and a short summary.
 
 No separate “agent per file” is required—the same agent runs for every prompt in this folder.
+
+---
+
+## Voice agent prompts (separate subproject)
+
+For **real-time voice agent** system prompts (language × use case intakes, optional playbooks, no separate KB pipeline), see [`voice-agent-prompts/AGENTS.md`](voice-agent-prompts/AGENTS.md). Cursor rules: **generate** — `.cursor/rules/voice-agent-prompts.mdc`; **fine-tune** — `.cursor/rules/voice-agent-prompts-fine-tune.mdc`.

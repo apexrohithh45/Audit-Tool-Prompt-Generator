@@ -1,0 +1,25 @@
+@locale <BCP-47 e.g. en-IN>
+@usecase <slug e.g. my-flow>
+@flow <optional same-as-usecase or product flow id>
+@output prompts/<locale>/<slug>.md
+
+## Voice agent spec (for generator)
+
+Optional extra @ lines (above this heading, after @output):
+- `@rules rules-overlays/example.md` — constraint overlay
+- `@playbook playbooks/<locale>/<slug>.md` — long-form narrative
+
+### Goal
+What must the caller accomplish on this call?
+
+### Flow
+Ordered steps the agent should follow (high level).
+
+### Must never
+Compliance / brand / safety lines.
+
+### Tools / integrations
+If any: names, when to invoke, what to say while waiting ({{TODO:}} if unknown).
+
+### Locale
+Formality, script (Latin vs native), numerals/dates, code-switching rules.

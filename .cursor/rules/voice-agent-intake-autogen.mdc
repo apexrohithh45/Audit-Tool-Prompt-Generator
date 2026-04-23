@@ -1,0 +1,30 @@
+---
+description: Auto-build voice agent prompts from tagged intake files in Ai Voice agent Prompts
+globs: Ai Voice agent Prompts/intakes/**,"Ai Voice agent Prompts/intakes/**"
+alwaysApply: false
+---
+
+# Voice agent intake → generated prompt
+
+When the user is editing or mentions a file under `Ai Voice agent Prompts/intakes/` (especially `*.voice-intake.txt`), treat it as a **build spec**, not the final prompt.
+
+## On triggers
+
+Act when the user says any of: **generate**, **build prompt**, **compile intake**, **sync outputs**, **update voice prompt** — or when they clearly want the intake turned into prompt file(s).
+
+## Required behavior
+
+1. Read `Ai Voice agent Prompts/VOICE_AGENT_PROMPT_MASTER_STRUCTURE.md` (mandatory H2 order, global rules, skeleton).
+2. Read the intake file they point to (or the active intake in `intakes/`).
+3. Parse **leading directive lines** (see `intakes/_TAG_REFERENCE.txt`). Honor every `@output` path: write **one full merged prompt per path** (same content unless intake says otherwise).
+4. If `@rules` paths are listed, read each and **merge** constraints (they override generic defaults where they conflict; call out conflicts briefly in chat).
+5. Generate the **complete** runtime system prompt: all mandatory sections; use `{{TODO:}}` for missing facts — do not invent employer/product facts.
+6. After writing files, run `python3 tools/parse_voice_intake.py <intake>` from workspace `Ai Voice agent Prompts` and fix any reported errors.
+
+## Output hygiene
+
+- Use the exact H2 titles from the master structure, in order.
+- End with `----- END OF PROMPT -----`.
+- One-line footer comment allowed: `<!-- source-intake: intakes/... -->` at top or bottom.
+
+Do **not** silently change `VOICE_AGENT_PROMPT_MASTER_STRUCTURE.md` unless the user explicitly asks to update the master rules.

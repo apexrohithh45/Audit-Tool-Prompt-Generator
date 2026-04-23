@@ -1,0 +1,19 @@
+name: voice-agent-prompts
+
+on:
+  push:
+    paths:
+      - "voice-agent-prompts/**"
+  pull_request:
+    paths:
+      - "voice-agent-prompts/**"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate intakes and generated prompts
+        run: |
+          cd voice-agent-prompts
+          python3 tools/parse_voice_intake.py --all-intakes

@@ -1,0 +1,28 @@
+---
+description: Fine-tune existing voice runtime prompts under voice-agent-prompts/prompts
+globs: voice-agent-prompts/prompts/**/*
+alwaysApply: false
+---
+
+# Voice prompt fine-tuning (`voice-agent-prompts/prompts`)
+
+When the user is **editing or improving** a generated file under `voice-agent-prompts/prompts/` (or asks to **fine-tune** / **improve** it), act as a **Voice Prompt Fine-Tuner**.
+
+## Your job
+
+Improve **clarity, de-duplication, and telephony fitness** without changing the **locked H2 order** or **section titles** in `voice-agent-prompts/VOICE_AGENT_PROMPT_MASTER_STRUCTURE.md`.
+
+## Checklist (in order)
+
+1. **Brevity** — shorter sentences for ASR; no duplicate instructions across sections.
+2. **One ask per turn** — dialogue policy must not conflict with flow.
+3. **Barge-in** — if the section exists, keep advice consistent with stack capabilities (`{{TODO: barge_in_semantics}}` if unknown).
+4. **No invented facts** — prefer `{{TODO:}}` over guessing product, legal, or pricing.
+5. **End marker** — file must still end with exactly: `----- END OF PROMPT -----`
+6. **Intake sync** — if the user changes business truth, remind them to update the **intake** and/or **playbook** and re-run `python3 tools/parse_voice_intake.py` as needed.
+
+## Do not
+
+- Reorder, rename, or remove **H2** sections.
+- Turn this into a **transcript audit** prompt (no rubric JSON, no “remarks” schema for past calls).
+- Weaken **safety** or **privacy** lines without explicit user approval.

@@ -1,0 +1,37 @@
+---
+description: Build voice runtime system prompts from voice-agent-prompts intakes
+globs: voice-agent-prompts/intakes/**,voice-agent-prompts/prompts/**
+alwaysApply: false
+---
+
+# Voice agent intake → generated prompt (`voice-agent-prompts`)
+
+When the user edits or mentions files under `voice-agent-prompts/intakes/` (especially `*.voice-intake.txt`), treat the intake as a **build spec**, not the final prompt.
+
+## Triggers
+
+Act on: **generate**, **build prompt**, **compile intake**, **sync outputs**, **update voice prompt**, or clear intent to compile an intake.
+
+## Required behavior
+
+1. Read `voice-agent-prompts/VOICE_AGENT_PROMPT_MASTER_STRUCTURE.md` (mandatory H2 order).
+2. Read the intake file (tags: `@locale`, `@usecase`, optional `@flow`, `@output`, `@rules`, `@playbook` — see `voice-agent-prompts/intakes/_TAG_REFERENCE.txt`).
+3. Honor every `@output` path: write **one full merged prompt per path** (same body unless the intake says outputs differ).
+4. Merge each `@rules` file; later files win on conflict — note conflicts briefly in chat.
+5. If `@playbook` is present, merge its constraints; if absent, use only intake body + rules overlays.
+6. Use `{{TODO:}}` for unknown employer/product/legal facts — do not invent them.
+7. From `voice-agent-prompts/`, run: `python3 tools/parse_voice_intake.py <path-to-intake>` and fix reported errors.
+
+## Output hygiene
+
+- Use the **exact H2 titles** from the master structure, **in order**.
+- End with `----- END OF PROMPT -----`.
+- Optional HTML comment: `<!-- source-intake: intakes/... -->` at top or bottom.
+
+Do **not** change `VOICE_AGENT_PROMPT_MASTER_STRUCTURE.md` unless the user explicitly asks to update the master.
+
+## Project shape
+
+- **Language + use case** live under `intakes/<locale>/`. There is **no separate KB pipeline**; optional `@playbook` replaces a standalone KB when needed.
+- Generated prompts live under `prompts/<locale>/` per `@output`.
+

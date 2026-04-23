@@ -1,0 +1,21 @@
+Voice intake directive lines (build spec)
+=========================================
+
+Place at the TOP of each *.voice-intake.txt file, consecutive lines only.
+Parsing stops at the first non-empty line that does NOT start with "@".
+
+Supported tags (repeat @rules and @output as needed):
+
+  @locale <BCP-47 tag>          e.g. en-IN, hi-IN, mr-IN
+  @usecase <slug>               short id, e.g. callback-booking, ivr-handoff
+  @flow <slug>                  optional product flow id (may match @usecase)
+  @output <path>                relative to voice-agent-prompts/; where to write
+                                the merged system prompt (required, 1+ times)
+  @rules <path>                 optional overlay markdown merged into constraints
+                                (relative to voice-agent-prompts/)
+  @playbook <path>              optional extra narrative/spec markdown
+                                (relative to voice-agent-prompts/)
+
+After directives, use normal text or Markdown for notes the generator must read.
+Use {{TODO: description}} anywhere you want the model to leave explicit placeholders
+instead of inventing product/employer facts.

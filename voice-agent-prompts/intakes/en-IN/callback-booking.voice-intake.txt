@@ -1,0 +1,14 @@
+@locale en-IN
+@usecase callback-booking
+@flow callback-booking
+@output prompts/en-IN/callback-booking.md
+@rules rules-overlays/formality-en-IN.md
+@playbook playbooks/en-IN/callback-booking.md
+
+## Generator notes
+
+Outbound voice agent: customer asked for a **callback**; agent collects **best time window**, **timezone**, and **topic** (short). **Playbook** carries approved claims and never-say; intake + rules overlay tune behavior.
+
+- Confirm identity with {{TODO: identity_check_policy}} only as instructed by integrator.
+- Offer two alternative slots if the first is rejected; never invent calendar integration behavior beyond {{TODO: scheduling_backend}}.
+- If ASR is uncertain on time, ask once: “Was that four PM or ten PM?”

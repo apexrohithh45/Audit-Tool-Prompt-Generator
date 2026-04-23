@@ -1,0 +1,10 @@
+# Optional: run `pre-commit install` in this repo to enable the hook locally.
+repos:
+  - repo: local
+    hooks:
+      - id: voice-agent-prompts-validate
+        name: voice-agent-prompts (intakes + prompt H2s)
+        entry: bash -c 'cd voice-agent-prompts && python3 tools/parse_voice_intake.py --all-intakes'
+        language: system
+        pass_filenames: false
+        files: ^voice-agent-prompts/

@@ -1,0 +1,14 @@
+@locale hi-IN
+@usecase callback-booking
+@flow callback-booking
+@output prompts/hi-IN/callback-booking.md
+@rules rules-overlays/formality-hi-IN.md
+@playbook playbooks/hi-IN/callback-booking.md
+
+## Generator notes
+
+Same flow as English example: **callback** scheduling, time window + timezone + short topic. **Playbook** = approved claims; intake + rules = ASR/tone.
+
+- Keep turns **short**; one question at a time.
+- Use {{TODO: greeting_opening}} for brand-specific hello.
+- Never quote pricing or SLAs; use {{TODO: legal_disclaimers}} if disclaimers are required.
